@@ -1,0 +1,126 @@
+// Task1
+
+public class Lab8_Task1 {
+    public static boolean isPrime(int num) {
+        if (num <= 1) {
+            return false;
+        } else {
+            for (int i = 2; i * i <= num; i++) {
+                if (num % i == 0) {
+                    return false;
+                }
+            }
+            return true;
+        }
+    }
+    public static boolean isPerfect(int num) {
+        int sum = 0;
+
+        for (int i = 1; i <= num / 2; i++) {
+            if (num % i == 0) {
+                sum += i;
+            }
+        }
+        boolean t = (sum == num);
+        return t;
+    }
+public static int special_sum(int num) {
+        int s_sum=0;
+    for (int i = 1; i <= num; i++) {
+        if (isPrime(i) || isPerfect(i)) {
+        s_sum=s_sum+i;
+        }
+    }
+    return s_sum;
+}
+    public static void main(String[] args) {
+        boolean check = isPrime(19);
+        System.out.println(check);
+        boolean check1 = isPerfect(4);
+        System.out.println(check1);
+        int result = special_sum(8);
+        System.out.println(result);
+    }
+}
+
+//Task2
+
+public class Lab8_Task2 {
+        static void showDots(int num){
+            for(int i=0;i<num;i++){
+                System.out.print(".");
+            }
+        }
+        static void show_palindrome(int num1){
+            for(int i=1;i<=num1;i++){
+                System.out.print(i);
+            }
+            for(int i=num1-1;i>0;i--){
+                System.out.print(i);
+            }
+        }
+    static void showDiamond(int n) {
+        for (int i = 1; i <= n; i++) {
+            showDots(n - i);
+            show_palindrome(i);
+            showDots(n - i);
+            System.out.println();
+        }
+        for (int i = n - 1; i >= 1; i--) {
+            showDots(n - i);
+            show_palindrome(i);
+            showDots(n - i);
+            System.out.println();
+        }
+    }
+        public static void main(String[] args) {
+            showDots(5);
+            System.out.println();
+            show_palindrome(5);
+            System.out.println();
+            showDiamond(7);
+        }
+    }
+
+//Task3
+
+import java.util.Scanner;
+public class Lab8_Task3 {
+    static double calcTax(int a, double income){
+        if(a < 18 || income < 10000){
+            return 0.0;
+        }
+        else if(income >= 10000 && income <= 20000){
+            double t = (income * 7) / 100.0;
+            return t;
+        }
+        else {
+            double t = (income * 14) / 100.0;
+            return t;
+        }
+    }
+
+    public static void YearlyTax() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter your age: ");
+        int age = scanner.nextInt();
+        double[] monthlyIncome = new double[12];
+        double[] monthlyTax = new double[12];
+        double totalYearlyTax = 0.0;
+        System.out.println("Enter your monthly income for each month:");
+             for (int i = 0; i < 12; i++) {
+            System.out.print("Month " + (i + 1) + " income: ");
+            monthlyIncome[i] = scanner.nextDouble();}
+            for (int i = 0; i < 12; i++) {
+            monthlyTax[i] = calcTax(age, monthlyIncome[i]);
+            totalYearlyTax += monthlyTax[i];
+            System.out.println("Month " + (i + 1) + " tax: " + monthlyTax[i]);}
+        System.out.println("Total Yearly Tax: " + totalYearlyTax);
+    }
+
+    public static void main(String[] args){
+        double t = calcTax(16, 20000);
+        System.out.println("Tax is " + t);
+        YearlyTax();
+    }
+}

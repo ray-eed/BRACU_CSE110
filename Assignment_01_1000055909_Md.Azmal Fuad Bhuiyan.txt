@@ -1,0 +1,87 @@
+
+// Coding Tasks
+
+// Task 1
+
+import java.util.Scanner;
+public class Lab1_HW{
+  public static void main(String [ ] args) {
+        Scanner sc = new Scanner(System.in) ;
+        System.out.print("Enter the amount of minute:");
+        long min = sc.nextLong();
+        long min_d=(60*24);
+        long min_y=(365*60*24);
+        long year= min/min_y;
+        long rem_min=min%min_y;
+        long days= rem_min/min_d;
+        System.out.println("Year:"+year+'\n'+"Days:"+days);
+        sc.close();
+  }
+}
+
+
+
+// Task 2
+
+public class Lab1_HW{
+  public static void main(String [ ] args) {
+        int a = 2;
+         int b =5;
+         int c =8;
+         int d=((2*b)*(c-a)/3)+7;
+         System.out.println("The value of d is:"+d);
+  }
+}
+
+
+// Task 3
+
+public class Lab1_HW{
+  public static void main(String [ ] args) {
+        int id = 1000055909;
+        int last_two_digits=id%100;
+        int last_digit= id%10;
+        int second_last_digit=last_two_digits/10;
+        System.out.println("Student ID:"+id+'\n'+"Last Digit:"+last_digit+'\n'+"Second Last Digit:"+second_last_digit);
+  }
+}
+
+
+// Task 4
+
+  import java.lang.Math;
+public class Lab1_HW{
+  public static void main(String [ ] args) {
+         int a = 8; 
+         int _a=8/2;
+         int b = 3;
+         int sq_sum=(_a*_a)+(b*b);
+         double c=Math.sqrt(sq_sum);
+         double area= 3*Math.sqrt(3)*c*c/2;
+         double circ=6*c;
+         System.out.println("The area of the Hexagon is :" + area);
+         System.out.println("and the Circumference is :" + circ);
+  }
+}
+
+
+// Task 5
+
+  import java.lang.Math;
+public class Lab1_HW{
+  public static void main(String [ ] args) {
+         double a = 4.5; 
+         double b=9.5;
+         double sq_sum=(a*a)+(b*b);
+         double c=Math.sqrt(sq_sum);
+         double sinA=a/c;
+         double cosA=b/c;
+         double sinB=b/c;
+         double cosB=a/c;
+         System.out.println("Here are the values of Sin and Cos:");
+         System.out.println("Sin(A)="+sinA); 
+         System.out.println("Cos(A)="+cosA);
+         System.out.println("Sin(B)="+sinB);
+         System.out.println("Cos(B)="+cosB);
+  }
+}

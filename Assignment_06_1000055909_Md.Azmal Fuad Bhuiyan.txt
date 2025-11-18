@@ -1,0 +1,151 @@
+//Task1
+import java.util.Scanner;
+public class Lab6HW {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String a = sc.nextLine();
+        String b = a.toLowerCase();
+        int vc = 0;
+        int cc = 0;
+        for (int i = 0; i < b.length(); i++) {
+            char ch = b.charAt(i);
+            if (ch >= 'a' && ch <= 'z') {
+                if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') {
+                    vc++;
+                } else {
+                    cc++;
+                }
+            }
+        }
+            if (vc > 0 && cc > 0 && vc % 3 == 0 && cc % 5 == 0) {
+                System.out.println("Aaarr! Me Plunder!!");
+            } else {
+                System.out.println("Blimey! No Plunder!!");
+            }
+        }
+    }
+
+//Task2
+
+import java.util.Scanner;
+public class Lab6HW {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+                System.out.println("Enter the first lowercase string:");
+                String str1 = sc.nextLine();
+                System.out.println("Enter the second lowercase string:");
+                String str2 = sc.nextLine();
+                String result = "";
+
+                for (int i = 0; i < str1.length(); i++) {
+                    char ch = str1.charAt(i);
+                    if (str2.indexOf(ch) == -1) {
+                        result += ch;
+                    }
+                }
+                for (int i = 0; i < str2.length(); i++) {
+                    char ch = str2.charAt(i);
+                    if (str1.indexOf(ch) == -1) {
+                        result += ch;
+                    }
+                }
+
+                System.out.println("Output:");
+                System.out.println(result.toUpperCase());
+    }
+}
+
+//Task3
+
+import java.util.Scanner;
+public class Lab6HW {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter a sentence:");
+        String a = sc.nextLine();
+        String result = "";
+        boolean TU = false;
+        for (int i = 0; i < a.length(); i++) {
+            char ch = a.charAt(i);
+
+            if ((ch>=65 && ch<=90) || (ch>=97 && ch<=122)) {
+                if (TU) {
+                    result += Character.toUpperCase(ch);
+                } else {
+                    result += Character.toLowerCase(ch);
+                }
+                TU = !TU;
+            } else {
+                result += ch;
+            }
+        }
+
+        System.out.println("Output:");
+        System.out.println(result);
+    }
+}
+
+//Task4
+
+import java.util.Scanner;
+public class Lab6HW {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter a password to check if it's strong:");
+        String x = sc.nextLine();
+        boolean upcase = false;
+        boolean lowcase = false;
+        boolean num = false;
+        boolean spc = false;
+        for (int i = 0; i < x.length(); i++) {
+            char ch = x.charAt(i);
+            if (Character.isUpperCase(ch)) {
+                upcase = true;
+            } else if (Character.isLowerCase(ch)) {
+                lowcase = true;
+            } else if (Character.isDigit(ch)) {
+                num = true;
+            } else {
+                spc = true;
+            }
+        }
+        if (upcase && lowcase && num && spc) {
+            System.out.println("True");
+        }
+        else {
+            System.out.println("False");
+        }
+    }
+}
+
+//Task5
+
+import java.util.Scanner;
+public class Lab6HW {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter your name:");
+        String x = sc.nextLine();
+        System.out.println("Enter your password:");
+        String y = sc.nextLine();
+        boolean z = false;
+            for (int i = 0; i <= y.length() - x.length(); i++) {
+                int j;
+                    for (j = 0; j < x.length(); j++) {
+                        if (y.charAt(i + j) != x.charAt(j)) {
+                            break;
+                        }
+                    }
+                        if (j == x.length()) {
+                        z = true;
+                        break;
+                    }
+                }
+
+                if (z) {
+                    System.out.println("Invalid");
+                } else {
+                    System.out.println("Valid");
+                }
+}
+}

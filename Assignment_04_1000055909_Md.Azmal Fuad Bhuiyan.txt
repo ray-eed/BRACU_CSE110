@@ -1,0 +1,131 @@
+//CODING TASK 1
+
+import java.util.Scanner;
+public class LAB4 {
+ public static void main(String[] args) {
+ Scanner sc = new Scanner(System.in);
+        System.out.print("Enter Test Case Number :");
+        int output = sc.nextInt(); 
+        for (int i = 0; i < output; i++) {
+        System.out.print("Enter X :" );
+        int num1 = sc.nextInt();
+        System.out.print("Enter Y :");
+        int num2 = sc.nextInt();
+            if (num1 % 2 == 0) {
+                num1++;
+            } 
+            int sum = 0;
+            int o = num1;
+            for (int j = 0; j < num2; j++) {
+                sum += o;
+                o += 2;
+            }
+            System.out.println("Output :" + sum);
+          System.out.println();
+        }
+    }
+}
+
+//CODING TASK 2
+
+import java.util.Scanner;
+public class LAB4 {
+ public static void main(String[] args) {
+ Scanner sc = new Scanner(System.in);
+ System.out.print("Enter your length :");
+        int x = sc.nextInt(); 
+  System.out.print("Enter your width :");
+        int y = sc.nextInt(); 
+        for (int i = 0; i <x; i++) {
+          for(int j = 1; j <=y; j++){
+            System.out.print (j+" ");
+          if (j < y) {                 
+                    System.out.print(" ");
+                }
+            }
+            System.out.println();  
+        }
+ }
+}
+
+//CODING TASK 3
+
+import java.util.Scanner;
+public class LAB4 {
+ public static void main(String[] args) {
+ Scanner sc = new  Scanner(System.in);
+ System.out.print("Start :");
+        int x = sc.nextInt(); 
+  System.out.print("End :");
+        int y = sc.nextInt(); 
+for (int i = x; i <=y; i++) {
+            boolean t = true;
+            if (i < 2) {
+                t= false;
+            } else {
+                for (int j = 2; j < i; j++) {
+                    if (i % j == 0) {
+                        t = false;
+                        break;
+                    }
+                }
+            }
+            if (t) {
+                System.out.println(i);
+            }
+        }
+    }
+}
+
+//CODING TASK 4
+
+import java.util.Scanner;
+public class LAB4 {
+ public static void main(String[] args) {
+ Scanner sc = new  Scanner(System.in);
+ System.out.print("Enter the Number of Customer:");
+        int x = sc.nextInt(); 
+   for(int i=1;i<=x;i++){
+  System.out.print("Item Number for Customer-"+i+":");
+        int y = sc.nextInt(); 
+     double sum=0;
+        for (int j=1;j<=y;j++){
+          System.out.print("Item-"+j+":");
+        int z= sc.nextInt(); 
+        sum=sum+z; }
+        double avg=sum/y;
+        System.out.println("Average for Customer-"+i+":"+avg);
+   }
+ }
+}
+
+//CODING TASK 5
+
+import java.util.Scanner;
+public class LAB4 {
+ public static void main(String[ ] args) {
+ Scanner sc = new  Scanner(System.in);
+   System.out.print("Start :");
+        int x = sc.nextInt(); 
+  System.out.print("End :");
+        int y = sc.nextInt(); 
+         System.out.println("Armstrong numbers:");
+        for(int i=x;i<=y;i++){
+            int digit_number = String.valueOf(i).length();
+            int sum = 0;
+            int temp = i;
+            while (temp > 0) {
+                int digit = temp % 10;
+                int power = 1;
+                for (int j = 0; j < digit_number; j++) {
+                    power *= digit;
+                }
+                sum += power;
+                temp /= 10;
+            }
+            if (sum == i) {
+                System.out.println(i);
+            }
+        }
+    }
+}
